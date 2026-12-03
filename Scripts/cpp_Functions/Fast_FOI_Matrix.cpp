@@ -58,17 +58,17 @@ for(std::size_t r = 0; r < dist.n_rows; r++){
 //also beyond likely pig movement distances
 if(dist(r,c)<5 && dist(r,c)!=0){
 double dval = dist(r,c);
-double prob = exp(F2_int + (F2_B*dval));
-double probi = exp(F2i_int + (F2i_B*dval));
+double f_omega_l = exp(F2_int + (F2_B*dval1))/(1+exp(F2_int + (F2_B*dval1)));
+double f_omega_c = exp(F2i_int + (F2i_B*dval1))/(1+exp(F2_int + (F2i_B*dval1)));
 
-B(r,c) = B1*(I_cells(r,c)*prob)+B2*(C_cells(r,c)*probi);
+B(r,c) = B1*(I_cells(r,c)*f_omega_l)+B2*(C_cells(r,c)*f_omega_c);
 }
 
 if(dist(r,c+1)<5 && dist(r,c+1)!=0){
 double dval1 = dist(r,c+1);
-double prob1 = exp(F2_int + (F2_B*dval1));
-double probi1 = exp(F2i_int + (F2i_B*dval1));
-B(r,c+1) = B1*(I_cells(r,c+1)*prob1)+B2*(C_cells(r,c+1)*probi1);
+double f_omega_l = exp(F2_int + (F2_B*dval1))/(1+exp(F2_int + (F2_B*dval1)));
+double f_omega_c = exp(F2i_int + (F2i_B*dval1))/(1+exp(F2_int + (F2i_B*dval1)));
+B(r,c+1) = B1*(I_cells(r,c+1)*f_omega_l)+B2*(C_cells(r,c+1)*f_omega_c);
 }
 
 }
